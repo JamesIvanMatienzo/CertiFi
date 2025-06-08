@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -18,6 +22,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    background-color: #111827;
 }
 
 .gradient-text {
@@ -31,14 +36,17 @@ body {
 ::-webkit-scrollbar {
     width: 0.5rem;
 }
+
 ::-webkit-scrollbar-track {
     background: #374151;
     border-radius: 0.625rem;
 }
+
 ::-webkit-scrollbar-thumb {
     background: #4b5563;
     border-radius: 0.625rem;
 }
+
 ::-webkit-scrollbar-thumb:hover {
     background: #6b7280;
 }
@@ -60,10 +68,13 @@ body {
 
 #how-it-works-section,
 #faq-section,
-#contact {
+#contact,
+#contact-us-section {
     padding: 6rem 2rem;
     align-items: center;
     justify-content: center;
+    background-color: #111827;
+    border: none;
 }
 
 .main-nav-bar {
@@ -82,11 +93,13 @@ body {
     height: 2.5rem;
     overflow: visible;
 }
+
 .logo-link {
     display: flex;
     align-items: center;
     text-decoration: none;
 }
+
 .logo-image {
     height: 8rem;
     width: auto;
@@ -96,6 +109,7 @@ body {
     left: 0;
     transform: translateY(-50%);
 }
+
 .logo-text {
     color: #d1d5db;
     font-size: 2.5rem;
@@ -108,19 +122,23 @@ body {
     align-items: center;
     gap: 2rem;
 }
+
 .nav-link {
     color: #d1d5db;
     text-decoration: none;
     font-size: 1.25rem;
     transition: color 0.2s ease-in-out;
 }
+
 .nav-link:hover {
     color: #ffffff;
 }
+
 .nav-link.logout-link {
     color: #3b82f6;
     font-weight: 600;
 }
+
 .nav-link.logout-link:hover {
     color: #60a5fa;
 }
@@ -132,19 +150,22 @@ body {
     padding: 0.75rem 2.5rem;
     box-sizing: border-box;
 }
+
 .institution-header {
-    background-color: #1f2937;
+    background-color: #111827;
     padding: 0.75rem 1.25rem;
     border-radius: 0.75rem;
     display: flex;
     align-items: center;
     justify-content: flex-start;
 }
+
 .institution-icon {
     margin-right: 0.75rem;
     color: #60a5fa;
     font-size: 1.5rem;
 }
+
 .institution-text {
     font-size: 1.25rem;
     font-weight: 600;
@@ -182,6 +203,7 @@ body {
     padding: 3.5rem;
     box-sizing: border-box;
 }
+
 @media (min-width: 1024px) {
     .content-wrapper {
         flex-direction: row;
@@ -200,6 +222,7 @@ body {
     padding: 1.5rem;
     padding-top: 0;
 }
+
 @media (min-width: 1024px) {
     .left-section {
         width: calc(50% - 1.75rem);
@@ -213,13 +236,16 @@ body {
     color: #ffffff;
     margin-bottom: 1.5rem;
 }
+
 .welcome-main-text {
     font-size: 4rem;
 }
+
 .welcome-sub-text {
     color: #3b82f6;
     font-size: 3.25rem;
 }
+
 @media (min-width: 768px) {
     .welcome-main-text {
         font-size: 5.5rem;
@@ -243,6 +269,7 @@ body {
     margin-bottom: 3.5rem;
     gap: 1.5rem;
 }
+
 @media (min-width: 768px) {
     .action-buttons-container {
         flex-direction: row;
@@ -252,11 +279,13 @@ body {
         margin-right: 0;
     }
 }
+
 @media (min-width: 1024px) {
     .left-section .action-buttons-container {
         justify-content: flex-start;
     }
 }
+
 .action-buttons-container > * {
     margin-bottom: 0;
 }
@@ -302,6 +331,7 @@ body {
     grid-template-columns: 1fr;
     gap: 2.5rem;
 }
+
 @media (min-width: 768px) {
     .stats-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -309,7 +339,7 @@ body {
 }
 
 .stat-card {
-    background-color: #1f2937;
+    background-color: #111827;
     padding: 2rem;
     border-radius: 0.75rem;
     box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
@@ -317,11 +347,13 @@ body {
     flex-direction: column;
     align-items: center;
 }
+
 .stat-label {
     color: #d1d5db;
     font-size: 1.375rem;
     margin-bottom: 0.75rem;
 }
+
 .stat-value {
     font-size: 3rem;
     font-weight: 700;
@@ -334,7 +366,7 @@ body {
     align-items: center;
     justify-content: center;
     padding: 4.5rem;
-    background-color: #1f2937;
+    background-color: #111827;
     border-radius: 1rem;
     border: 2px dashed #4b5563;
     box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
@@ -353,6 +385,7 @@ body {
         width: calc(50% - 1.75rem);
     }
 }
+
 .initial-upload-content {
     width: 100%;
     display: flex;
@@ -400,6 +433,12 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
+    background: #111827;
+    border-radius: 1rem;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease-in-out;
 }
 
 .separator-container {
@@ -468,10 +507,8 @@ body {
     align-items: center;
     justify-content: center;
     width: 100%;
-    margin-top: 2rem;
-    padding-top: 1.5rem;
     border-top: 1px solid #374151;
-    margin-bottom: 2rem;
+    margin-bottom: -5vh;
 }
 
 .send-section-title {
@@ -493,10 +530,30 @@ body {
     margin-bottom: 0.5rem;
 }
 
+.input-icon-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    color: #60a5fa;
+    padding-left: 0.75rem;
+    font-size: 1.2rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+
 .send-recipient-input {
+    padding-left: 2.5rem;
     width: 100%;
     padding: 0.75rem 1rem;
-    background-color: #374151;
+    background-color: #111827;
     color: #d1d5db;
     border: 1px solid #4b5563;
     border-radius: 0.5rem;
@@ -513,6 +570,7 @@ body {
     width: 100%;
     margin-top: 1rem;
 }
+
 @media (min-width: 768px) {
     .send-button {
         width: auto;
@@ -590,37 +648,46 @@ body {
 }
 
 .container {
-    max-width: 72rem;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
     text-align: center;
-    padding-bottom: 4rem;
+    padding: 6rem 2rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #111827;
+    border: none;
 }
 
 .section-title {
-    font-size: 5rem;
-    line-height: 1.25;
+    font-size: 4.5rem;
+    line-height: 1.2;
     font-weight: 800;
     color: #ffffff;
-    margin-bottom: 2rem;
+    margin-bottom: 4rem;
+    max-width: 70%;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 #how-it-works-section .section-title,
 #faq-section .section-title,
 #contact .section-title {
     font-size: 4.5rem;
-    line-height: 1.1;
-    margin-bottom: 5rem;
+    line-height: 1.2;
+    margin-bottom: 4rem;
 }
 
 @media (min-width: 768px) {
     .section-title {
-        font-size: 3.75rem;
+        font-size: 5rem;
     }
     #how-it-works-section .section-title,
     #faq-section .section-title,
     #contact .section-title {
-        font-size: 5.5rem;
+        font-size: 5rem;
     }
 }
 
@@ -629,15 +696,18 @@ body {
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
-    gap: 2rem;
+    gap: 2.5rem;
     padding: 0;
     margin: 0;
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 @media (min-width: 768px) {
     .how-it-works-grid {
         flex-direction: row;
-        gap: 1rem;
+        gap: 2rem;
     }
 }
 
@@ -645,8 +715,8 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 2rem;
-    background-color: #1a202c;
+    padding: 3.5rem;
+    background-color: #111827;
     border-radius: 0.75rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     border: 1px solid #4a5568;
@@ -658,16 +728,16 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 6rem;
-    height: 6rem;
+    width: 8rem;
+    height: 8rem;
     border-radius: 9999px;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
     color: #ffffff;
 }
 
 .how-it-works-icon svg {
-    width: 3rem;
-    height: 3rem;
+    width: 4rem;
+    height: 4rem;
     stroke: currentColor;
     fill: none;
     stroke-width: 2;
@@ -691,12 +761,12 @@ body {
     font-size: 2.5rem;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
 }
 
 .step-description {
     font-size: 1.5rem;
-    line-height: 1.5;
+    line-height: 1.6;
     color: #cbd5e0;
     text-align: center;
 }
@@ -704,7 +774,9 @@ body {
 .contact-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
+    width: 70%;
+    margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -714,8 +786,8 @@ body {
 }
 
 .contact-card {
-    background-color: #2d3748;
-    padding: 2rem;
+    background-color: #111827;
+    padding: 4rem 3rem;
     border-radius: 0.75rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     border: 1px solid #4a5568;
@@ -740,17 +812,17 @@ body {
 }
 
 .contact-icon {
-    width: 6rem;
-    height: 6rem;
-    margin-bottom: 0rem;
+    width: 8rem;
+    height: 8rem;
+    margin-bottom: 2rem;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .contact-icon svg {
-    width: 6rem;
-    height: 6rem;
+    width: 8rem;
+    height: 8rem;
     stroke: currentColor;
     fill: none;
     stroke-width: 1.5;
@@ -767,15 +839,16 @@ body {
 }
 
 .contact-card-title {
-    font-size: 1.875rem;
+    font-size: 2.5rem;
     font-weight: 700;
     color: #ffffff;
-    margin-bottom: 1rem;
+    margin-bottom: 2rem;
 }
 
 .contact-details {
     color: #cbd5e0;
-    font-size: 1.125rem;
+    font-size: 1.5rem;
+    line-height: 1.6;
     padding-bottom: 0.5rem;
     overflow: hidden;
     max-height: 0;
@@ -791,7 +864,9 @@ body {
 .faq-grid {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 2.5rem;
+    width: 70%;
+    margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -801,8 +876,8 @@ body {
 }
 
 .faq-item {
-    background-color: #2d3748;
-    padding: 1.5rem;
+    background-color: #111827;
+    padding: 3rem;
     border-radius: 0.75rem;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     border: 1px solid #4a5568;
@@ -810,17 +885,17 @@ body {
 }
 
 .faq-question {
-    font-size: 1.5rem;
+    font-size: 2rem;
     font-weight: 600;
     color: #ffffff;
-    margin-bottom: 0.75rem;
+    margin-bottom: 1.5rem;
     text-align: center;
 }
 
 .faq-answer {
-    font-size: 1rem;
+    font-size: 1.375rem;
     color: #cbd5e0;
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 .main-footer {
@@ -832,3 +907,111 @@ body {
     border-top: 1px solid #374151;
     margin-top: auto;
 }
+
+/* Login Prompt Styles */
+.login-prompt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-prompt-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 90%;
+    animation: slideIn 0.3s ease-out;
+}
+
+.login-prompt-content {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.login-prompt-content h3 {
+    margin-bottom: 1.5rem;
+}
+
+.login-prompt-content p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.login-prompt-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.login-prompt-buttons button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.login-prompt-buttons .primary-button {
+    background-color: #4a90e2;
+    color: white;
+}
+
+.login-prompt-buttons .primary-button:hover {
+    background-color: #357abd;
+}
+
+.login-prompt-buttons .secondary-button {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.login-prompt-buttons .secondary-button:hover {
+    background-color: #e0e0e0;
+}
+
+.login-prompt-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Insert Prompt Styles */
+.form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.error-message {
+    color: #dc3545;
+    margin: 0.5rem 0;
+    font-size: 0.875rem;
+} 

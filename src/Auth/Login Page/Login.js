@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { ShieldCheck, Zap, Users, Globe } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
 import './Login.css';
 
 const certiFiFeatures = [
@@ -47,11 +48,12 @@ const LoginContent = () => {
   const [currentFeatureIndex, setCurrentFeatureIndex] = useState(0);
 
   const navigate = useNavigate();
+  const { login } = useAuth();
 
-  const hardcodedAccounts = [
-    { email: 'user@example.com', password: 'userpass', redirectPath: '/dashboard/user' },
-    { email: 'verifier@example.com', password: 'verifierpass', redirectPath: '/dashboard/verifier' },
-    { email: 'institution@example.com', password: 'instpass', redirectPath: '/dashboard/institution' },
+  const testAccounts = [
+    { email: 'user@test.com', password: 'user123', role: 'user' },
+    { email: 'verifier@test.com', password: 'verifier123', role: 'verifier' },
+    { email: 'institution@test.com', password: 'institution123', role: 'institution' }
   ];
 
   useEffect(() => {
@@ -81,20 +83,22 @@ const LoginContent = () => {
     setLoading(true);
     setError(null);
 
-    await new Promise(resolve => setTimeout(resolve, 500));
-
-    const foundAccount = hardcodedAccounts.find(
-      account => account.email === email && account.password === password
-    );
-
-    if (foundAccount) {
-      console.log(`Login successful for ${foundAccount.email}. Redirecting to ${foundAccount.redirectPath}`);
-      navigate(foundAccount.redirectPath);
-    } else {
+    try {
+      const user = await login(email, password);
+      console.log(`Login successful for ${user.email}`);
+      
+      // Only verifier goes directly to dashboard, others go to landing page
+      if (user.role === 'verifier') {
+        navigate(`/dashboard/${user.role}`, { replace: true });
+      } else {
+        navigate('/', { replace: true });
+      }
+    } catch (err) {
       setError('Invalid email or password.');
       console.warn('Login attempt failed for:', email);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   return (
@@ -165,15 +169,15 @@ const LoginContent = () => {
                   <label>
                     <input type="checkbox" /> Remember Me
                   </label>
-                  <a href="#">Forgot Username/Password?</a>
+                  <Link to="/forgot-password">Forgot Username/Password?</Link>
                 </div>
                 <button type="submit" className="login-button" disabled={loading}>
                   {loading ? 'Logging in...' : 'Login'}
                 </button>
                 {error && <p className="error-message" style={{ color: '#ff6b6b', textAlign: 'center', marginTop: '1rem' }}>{error}</p>}
               </form>
-              <p className="text-link">Don't have an account? <a href="#">Sign up now</a></p>
-              <p className="text-link">Are you an Institution or Verifier? <a href="#">Contact us now!</a></p>
+              <p className="text-link">Don't have an account? <Link to="/signup">Sign up now</Link></p>
+              <p className="text-link">Are you an Institution or Verifier? <span style={{cursor: 'pointer', color: '#3b82f6'}} onClick={() => navigate('/', { state: { scrollTo: 'contact-us-section' } })}>Contact us now!</span></p>
             </div>
           </div>
         </div>
@@ -185,10 +189,4 @@ const LoginContent = () => {
   );
 };
 
-const Login = () => (
-  <BrowserRouter>
-    <LoginContent />
-  </BrowserRouter>
-);
-
-export default Login;
+export default LoginContent;

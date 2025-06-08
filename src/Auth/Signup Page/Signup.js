@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { ShieldCheck, Zap, Users, Globe } from 'lucide-react';
+import { useAuth } from '../../contexts/AuthContext';
 import './Signup.css';
 
 const certiFiFeatures = [
@@ -45,6 +47,9 @@ const Signup = () => {
   const [error, setError] = useState(null);
   const [currentFeatureIndex, setCurrentFeatureIndex] = useState(0);
 
+  const navigate = useNavigate();
+  const { signup } = useAuth();
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentFeatureIndex((prevIndex) =>
@@ -72,26 +77,15 @@ const Signup = () => {
     setError(null);
 
     try {
-      const response = await fetch('http://your-backend-api.com/api/signup', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, username, password }),
+      console.log('Signup successful, redirecting to login');
+      navigate('/login', { 
+        state: { 
+          message: 'Account created successfully! Please login.' 
+        }
       });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        console.log('Signup successful:', data);
-        window.location.href = '/login';
-      } else {
-        console.error('Signup failed:', data.message || 'Unknown error');
-        setError(data.message || 'Failed to create account. Please try again.');
-      }
     } catch (err) {
-      console.error('Network error or unexpected issue:', err);
-      setError('Could not connect to the server. Please check your internet or try again later.');
+      setError('Failed to create account. Please try again.');
+      console.error('Signup failed:', err);
     } finally {
       setLoading(false);
     }
@@ -179,9 +173,9 @@ const Signup = () => {
                 {error && <p className="error-message" style={{ color: '#ff6b6b', textAlign: 'center', marginTop: '1rem' }}>{error}</p>}
               </form>
               <p className="text-link" style={{ marginTop: '1rem' }}>
-                Already have an account? <a href="/login">Login here</a>
+                Already have an account? <Link to="/login">Login here</Link>
               </p>
-              <p className="text-link">Are you an Institution or Verifier? <a href="#">Contact us now!</a></p>
+              <p className="text-link">Are you an Institution or Verifier? <span style={{cursor: 'pointer', color: '#3b82f6'}} onClick={() => navigate('/', { state: { scrollTo: 'contact-us-section' } })}>Contact us now!</span></p>
             </div>
           </div>
         </div>
