@@ -1,0 +1,14 @@
+{
+  "canisters": {
+    "certifi_backend": {
+      "main": "src/certifi_backend.mo",
+      "type": "motoko"
+    }
+  },
+  "defaults": {
+    "build": {
+      "packtool": ""
+    }
+  },
+  "version": 1
+} 
